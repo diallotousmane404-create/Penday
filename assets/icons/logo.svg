@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PENDAY">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB77F"/>
+      <stop offset=".5" stop-color="#FF9B54"/>
+      <stop offset="1" stop-color="#FF7F35"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#11131A"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="17.25" fill="none" stroke="#252936" stroke-width="1.5"/>
+  <!-- P stylisé : une hampe et une boucle qui file vers la droite (mouvement) -->
+  <path d="M21 49V15h14.5a10.5 10.5 0 0 1 0 21H21" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 46l9-9" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</svg>

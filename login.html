@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — PENDAY</title>
+  <meta name="description" content="Connectez-vous à PENDAY.">
+  <meta name="theme-color" content="#08090D">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au formulaire</a>
+
+  <div class="auth">
+    <aside class="auth__brand">
+      <a class="logo" href="index.html" aria-label="PENDAY — accueil">
+        <img class="logo__mark" src="assets/icons/logo.svg" alt="" width="36" height="36">
+        <span>PENDAY</span>
+      </a>
+      <p class="auth__slogan">L'Afrique <span class="text-gradient">en mouvement.</span></p>
+    </aside>
+
+    <main class="auth__panel" id="contenu">
+      <div class="auth__inner">
+        <a class="auth__back" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Retour à l'accueil</a>
+
+        <div class="card auth__card">
+          <h1>Connexion</h1>
+
+          <form class="form" novalidate data-auth-form
+                data-endpoint="/api/login" data-success-url="pages/pulse.html">
+            <div class="field">
+              <label class="field__label" for="email">Adresse e-mail</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required
+                     data-validate="email" aria-describedby="email-error">
+              <p class="field__error" id="email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="password">Mot de passe</label>
+              <div class="input-wrap">
+                <input class="input" id="password" name="password" type="password" autocomplete="current-password" required
+                       data-validate="password" aria-describedby="password-error">
+                <button class="icon-btn" type="button" data-toggle-password aria-pressed="false" aria-label="Afficher le mot de passe">
+                  <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+                </button>
+              </div>
+              <p class="field__error" id="password-error" hidden></p>
+            </div>
+
+            <div class="alert" role="status" data-form-notice hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span data-form-notice-text></span>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Se connecter</button>
+          </form>
+        </div>
+
+        <p class="auth__switch">Pas encore de compte ? <a href="register.html">S'inscrire</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+</body>
+</html>

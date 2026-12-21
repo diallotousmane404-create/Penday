@@ -1,0 +1,6 @@
+penday.db
+penday.db-wal
+penday.db-shm
+.secret_key
+__pycache__/
+uploads/

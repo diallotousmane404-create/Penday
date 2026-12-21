@@ -1,0 +1,74 @@
+/* ==========================================================================
+   PENDAY — responsive.css
+   Adaptations tablette et smartphone. Points de rupture : 1024 / 860 / 600 px.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero__inner { grid-template-columns: 1fr; gap: var(--space-7); }
+  .hero__copy { justify-items: start; }
+  .hero__visual { max-width: 420px; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .float-chip--top { right: -8px; }
+  .float-chip--bottom { left: -8px; }
+  .hero__visual { margin-block: var(--space-4); }
+}
+
+/* Navigation : menu déroulant sous 860 px */
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-grid; }
+
+  .site-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--gutter) var(--space-5);
+    background: var(--color-bg); /* fond plein : aucun texte ne transparaît */
+    border-bottom: 1px solid var(--color-border);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease), visibility 0s linear var(--t-base);
+  }
+  .site-nav.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+  .site-nav__list { flex-direction: column; gap: 0; }
+  .site-nav__list a { display: block; padding: var(--space-3) 0; font-size: var(--fs-base); border-bottom: 1px solid var(--color-border); }
+  .site-nav__actions { flex-direction: column; align-items: stretch; }
+  .site-nav__actions .btn { width: 100%; min-height: 48px; }
+
+  .universes { grid-template-columns: repeat(2, 1fr); }
+  .universe, .universe:nth-child(n + 4) { grid-column: span 1; }
+  .universe:last-child { grid-column: 1 / -1; }
+  .steps { grid-template-columns: 1fr; }
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+  .site-footer__brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  :root { --header-h: 64px; }
+
+  .hero { padding-top: var(--space-6); }
+  .hero__cta { width: 100%; }
+  .hero__cta .btn { flex: 1 1 100%; }
+  .hero__facts { gap: var(--space-4) var(--space-5); }
+  .hero__visual { max-width: 100%; }
+  .float-chip { display: none; } /* évite tout débordement sur petits écrans */
+
+  .universes, .features { grid-template-columns: 1fr; }
+  .universe:last-child { grid-column: auto; }
+  .section__head { margin-bottom: var(--space-6); }
+  .cta-band .btn { width: 100%; }
+  .site-footer__grid { grid-template-columns: 1fr; }
+}
+
+/* Authentification : le panneau de marque se réduit au logo sous 900 px */
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .auth__brand { flex-direction: row; padding: var(--space-4) var(--gutter); border-right: 0; border-bottom: 1px solid var(--color-border); }
+  .auth__slogan { display: none; }
+  .auth__panel { align-items: flex-start; padding-block: var(--space-6); }
+}

@@ -1,0 +1,27 @@
+# PENDAY sur Render (offre payante avec disque : SQLite et fichiers envoyés y sont conservés)
+services:
+  - type: web
+    name: penday
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r server/requirements.txt
+    # UN seul processus : la limite de tentatives est gardée en mémoire et SQLite écrit un seul à la fois.
+    startCommand: gunicorn --chdir server --workers 1 --threads 8 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    disk:
+      name: penday-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: PENDAY_PROXY
+        value: "1"
+      - key: PENDAY_COOKIE_SECURE
+        value: "1"
+      - key: PENDAY_DB
+        value: /var/data/penday.db
+      - key: PENDAY_UPLOADS
+        value: /var/data/uploads
+      - key: PENDAY_SECRET_KEY
+        generateValue: true

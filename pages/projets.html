@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projets — PENDAY</title>
+  <meta name="theme-color" content="#08090D">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <!-- La barre du bas (Accueil, Réel, Discussions, Option) est ajoutée par js/navigation.js -->
+  <header class="app-bar">
+    <div class="app-bar__inner">
+      <a class="app-bar__brand" href="../index.html" aria-label="PENDAY — présentation">
+        <img src="../assets/icons/logo.svg" alt="" width="32" height="32">
+      </a>
+      <h1 class="app-bar__title">Projets</h1>
+      <button class="icon-btn" type="button" data-logout aria-label="Se déconnecter">
+        <svg class="icon" aria-hidden="true"><use href="#i-log-out"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main" id="contenu" data-options="projets"></main>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/interactions.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/options.js" defer></script>
+</body>
+</html>

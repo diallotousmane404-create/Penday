@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Réel — PENDAY</title>
+  <meta name="theme-color" content="#08090D">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="reel-page">
+  <!-- La barre du bas (Accueil, Réel, Discussions, Option) est ajoutée par js/navigation.js -->
+  <div class="reel-wrap">
+  <main class="reel" id="contenu" aria-label="Réel" data-reel-list>
+    <h1 class="sr-only">Réel</h1>
+
+    <!-- Vidéo fournie avec la page (sans compteurs : elle n'est pas dans la base de données).
+         Les vidéos publiées par les utilisateurs sont ajoutées après elle par js/flash.js.
+         Pour ne plus l'afficher, supprimez ce bloc <article> en entier. -->
+    <article class="reel__item" data-reel aria-label="Vidéo 1">
+      <video class="reel__video" src="../assets/videos/reel-01.mp4" poster="../assets/images/reel-01.jpg"
+             muted loop playsinline preload="metadata"></video>
+
+      <button class="reel__tap" type="button" data-reel-toggle aria-label="Lire ou mettre en pause la vidéo"></button>
+
+      <span class="reel__state" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></span>
+
+      <button class="reel__mute" type="button" data-reel-mute aria-label="Activer le son">
+        <svg class="icon" aria-hidden="true"><use href="#i-volume-x"></use></svg>
+      </button>
+
+      <p class="reel__error" data-reel-error role="alert" hidden>Cette vidéo n'a pas pu être chargée.</p>
+    </article>
+  </main>
+  <button class="reel__add" type="button" data-reel-add aria-label="Ajouter une vidéo">
+    <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+  </button>
+  </div>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/interactions.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/comments.js" defer></script>
+  <script src="../js/flash.js" defer></script>
+</body>
+</html>
