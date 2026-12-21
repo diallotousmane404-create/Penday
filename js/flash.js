@@ -39,6 +39,7 @@
       var video = post.media[0];
       var like = sideButton("heart", "J'aime", post.likes, post.liked);
       var comment = sideButton("message-circle", "Commentaires", post.comments);
+      var save = sideButton("bookmark", post.saved ? "Retirer des favoris" : "Ajouter aux favoris", null, post.saved);
       var remove = post.mine ? sideButton("trash-2", "Supprimer ma vidéo", null) : null;
       var edit = post.mine ? sideButton("pencil", "Modifier la légende", null) : null;
       var caption = el("p", { text: post.body || "", hidden: !post.body });
@@ -55,7 +56,7 @@
           caption,
           timeNode
         ]),
-        el("div", { class: "reel__side" }, [like.btn, comment.btn, edit ? edit.btn : null, remove ? remove.btn : null])
+        el("div", { class: "reel__side" }, [like.btn, comment.btn, save.btn, edit ? edit.btn : null, remove ? remove.btn : null])
       ]);
       // Le <video> muted « en attribut » ne suffit pas pour la propriété : on la fixe aussi
       item.querySelector("video").muted = true;
@@ -71,6 +72,21 @@
             like.setCount(data.likes);
           },
           function (err) { like.btn.disabled = false; ui.toast(err.message, true); }
+        );
+      });
+
+      save.btn.addEventListener("click", function () {
+        if (save.btn.disabled) return;
+        var on = save.btn.getAttribute("aria-pressed") !== "true";
+        save.btn.disabled = true;
+        (on ? api.put : api.del)("/api/posts/" + post.id + "/save").then(
+          function (data) {
+            save.btn.disabled = false;
+            save.btn.setAttribute("aria-pressed", String(data.saved));
+            save.btn.setAttribute("aria-label", data.saved ? "Retirer des favoris" : "Ajouter aux favoris");
+            ui.toast(data.saved ? "Ajoutée à vos favoris (Accueil, onglet Enregistrées)" : "Retirée de vos favoris");
+          },
+          function (err) { save.btn.disabled = false; ui.toast(err.message, true); }
         );
       });
 

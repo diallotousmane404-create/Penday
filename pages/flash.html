@@ -17,23 +17,8 @@
   <main class="reel" id="contenu" aria-label="Réel" data-reel-list>
     <h1 class="sr-only">Réel</h1>
 
-    <!-- Vidéo fournie avec la page (sans compteurs : elle n'est pas dans la base de données).
-         Les vidéos publiées par les utilisateurs sont ajoutées après elle par js/flash.js.
-         Pour ne plus l'afficher, supprimez ce bloc <article> en entier. -->
-    <article class="reel__item" data-reel aria-label="Vidéo 1">
-      <video class="reel__video" src="../assets/videos/reel-01.mp4" poster="../assets/images/reel-01.jpg"
-             muted loop playsinline preload="metadata"></video>
-
-      <button class="reel__tap" type="button" data-reel-toggle aria-label="Lire ou mettre en pause la vidéo"></button>
-
-      <span class="reel__state" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></span>
-
-      <button class="reel__mute" type="button" data-reel-mute aria-label="Activer le son">
-        <svg class="icon" aria-hidden="true"><use href="#i-volume-x"></use></svg>
-      </button>
-
-      <p class="reel__error" data-reel-error role="alert" hidden>Cette vidéo n'a pas pu être chargée.</p>
-    </article>
+    <!-- Les vidéos viennent du serveur (js/flash.js). La vidéo fournie avec le site, assets/videos/reel-01.mp4,
+         y est publiée au démarrage par server/app.py (compte « PENDAY »). -->
   </main>
   <button class="reel__add" type="button" data-reel-add aria-label="Ajouter une vidéo">
     <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>

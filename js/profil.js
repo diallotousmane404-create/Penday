@@ -60,9 +60,21 @@
       ]);
       var actions = el("div", { class: "profile__actions" });
 
+      var pickerEl = null;
+
       function paint() {
         avatarBox.textContent = "";
-        avatarBox.appendChild(ui.avatar(user.name, 88, user.avatar));
+        if (user.mine) {
+          // toucher la photo ouvre le choix d'une image
+          var change = el("button", { class: "profile__avatar-btn", type: "button", "aria-label": user.avatar ? "Changer ma photo de profil" : "Ajouter une photo de profil" }, [
+            ui.avatar(user.name, 88, user.avatar),
+            el("span", { class: "profile__avatar-badge", "aria-hidden": "true" }, [ui.icon("image")])
+          ]);
+          change.addEventListener("click", function () { if (pickerEl) pickerEl.click(); });
+          avatarBox.appendChild(change);
+        } else {
+          avatarBox.appendChild(ui.avatar(user.name, 88, user.avatar));
+        }
         nameNode.textContent = user.name;
         bioNode.textContent = user.bio;
         bioNode.hidden = !user.bio;
@@ -79,7 +91,7 @@
         }
         var editBtn = el("button", { class: "btn btn--secondary", type: "button" }, [ui.icon("pencil"), "Modifier le profil"]);
         var photoBtn = el("button", { class: "btn btn--ghost", type: "button" }, [ui.icon("image"), user.avatar ? "Changer la photo" : "Ajouter une photo"]);
-        var picker = el("input", { type: "file", accept: "image/jpeg,image/png,image/gif,image/webp", hidden: true, "aria-hidden": "true", tabindex: "-1" });
+        var picker = pickerEl = el("input", { type: "file", accept: "image/jpeg,image/png,image/gif,image/webp", hidden: true, "aria-hidden": "true", tabindex: "-1" });
         actions.appendChild(editBtn);
         actions.appendChild(photoBtn);
         actions.appendChild(picker);

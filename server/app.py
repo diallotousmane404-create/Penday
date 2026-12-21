@@ -16,6 +16,7 @@ Variables d'environnement (toutes facultatives) :
   PENDAY_HOST (127.0.0.1), PENDAY_PORT (5000), PENDAY_DB (server/penday.db),
   PENDAY_UPLOADS (server/uploads), PENDAY_SECRET_KEY (sinon générée une fois
   dans server/.secret_key), PENDAY_COOKIE_SECURE=1 (à activer derrière HTTPS),
+  PENDAY_SEED=0 (ne pas publier la vidéo fournie avec le site, assets/videos/reel-01.mp4),
   PENDAY_PROXY=1 (derrière le relais d'un hébergeur : vraie adresse du visiteur),
   PENDAY_RATE_MAX / PENDAY_RATE_WINDOW (essais de connexion),
   PENDAY_WRITE_MAX (actions d'écriture par minute), PENDAY_UPLOAD_MAX (envois / 10 min).
@@ -26,6 +27,7 @@ import hashlib
 import os
 import re
 import secrets
+import shutil
 import sqlite3
 from urllib.parse import urlsplit
 
@@ -286,6 +288,45 @@ def server_error(_e):
 
 
 init_db()
+
+
+# ---------------------------------------------------------------- vidéo fournie avec le site
+SITE_EMAIL = "penday@site.invalid"  # adresse non valable : personne ne peut s'y connecter
+SITE_VIDEO = SERVER_DIR.parent / "assets" / "videos" / "reel-01.mp4"
+
+
+def seed_site_reel() -> None:
+    """
+    Publie la vidéo fournie avec le site (assets/videos/reel-01.mp4) comme un vrai Réel,
+    au nom du compte « PENDAY », pour qu'elle ait j'aime, commentaires et favoris comme
+    les autres. Ne fait rien si elle existe déjà ou si PENDAY_SEED=0 (tests).
+    """
+    if os.environ.get("PENDAY_SEED") == "0" or not SITE_VIDEO.is_file():
+        return
+    filename = hashlib.md5(b"penday-site-reel-01").hexdigest() + ".mp4"
+    with sqlite3.connect(common.DB_PATH) as db:
+        db.execute("PRAGMA foreign_keys = ON")
+        if db.execute("SELECT 1 FROM media WHERE filename = ?", (filename,)).fetchone():
+            return
+        row = db.execute("SELECT id FROM users WHERE email = ?", (SITE_EMAIL,)).fetchone()
+        if row:
+            user_id = row[0]
+        else:
+            # mot de passe « ! » : ce n'est pas un hachage valable, la connexion est donc impossible
+            user_id = db.execute(
+                "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)", ("PENDAY", SITE_EMAIL, "!")
+            ).lastrowid
+        target = common.UPLOAD_DIR / filename
+        if not target.exists():
+            shutil.copyfile(SITE_VIDEO, target)
+        post_id = db.execute("INSERT INTO posts (user_id, kind, body) VALUES (?, 'reel', ?)", (user_id, "")).lastrowid
+        db.execute(
+            "INSERT INTO media (user_id, post_id, filename, kind, mime, size) VALUES (?, ?, ?, 'video', 'video/mp4', ?)",
+            (user_id, post_id, filename, target.stat().st_size),
+        )
+
+
+seed_site_reel()
 
 if __name__ == "__main__":
     host = os.environ.get("PENDAY_HOST", "127.0.0.1")

@@ -18,6 +18,7 @@ os.environ.update(
     PENDAY_DB=f"{_TMP}/test.db",
     PENDAY_UPLOADS=f"{_TMP}/uploads",
     PENDAY_SECRET_KEY="test-secret",
+    PENDAY_SEED="0",
     PENDAY_RATE_MAX="1000",
     PENDAY_WRITE_MAX="1000",
     PENDAY_UPLOAD_MAX="1000",
