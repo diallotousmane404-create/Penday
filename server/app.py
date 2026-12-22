@@ -222,6 +222,9 @@ def me():
 # ---------------------------------------------------------------- fichiers du site
 @app.get("/")
 def home():
+    # Arrivée sur le site : la page de connexion (index.html), ou l'accueil si l'on est déjà connecté.
+    if current_user() is not None:
+        return redirect("/pages/pulse.html")
     return send_from_directory(SITE_DIR, "index.html")
 
 

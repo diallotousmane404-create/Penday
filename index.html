@@ -2,13 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PENDAY — L'Afrique en mouvement.</title>
-  <meta name="description" content="PENDAY est le réseau social qui met l'Afrique en mouvement : actualités, communautés, vidéos courtes, projets et opportunités au même endroit.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — PENDAY</title>
+  <meta name="description" content="Connectez-vous à PENDAY.">
   <meta name="theme-color" content="#08090D">
-  <meta property="og:title" content="PENDAY — L'Afrique en mouvement.">
-  <meta property="og:description" content="Actualités, communautés, vidéos courtes, projets et opportunités : cinq univers, une seule plateforme.">
-  <meta property="og:type" content="website">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,287 +15,62 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
-
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip-link" href="#contenu">Aller au formulaire</a>
 
-  <!-- ===================== EN-TÊTE ===================== -->
-  <header class="site-header" data-header>
-    <div class="container site-header__inner">
+  <div class="auth">
+    <aside class="auth__brand">
       <a class="logo" href="index.html" aria-label="PENDAY — accueil">
         <img class="logo__mark" src="assets/icons/logo.svg" alt="" width="36" height="36">
         <span>PENDAY</span>
       </a>
+      <p class="auth__slogan">L'Afrique <span class="text-gradient">en mouvement.</span></p>
+    </aside>
 
-      <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
-        <ul class="site-nav__list">
-          <li><a href="#univers">Les 5 univers</a></li>
-          <li><a href="#pourquoi">Pourquoi PENDAY</a></li>
-          <li><a href="#parcours">Comment ça marche</a></li>
-        </ul>
-        <div class="site-nav__actions">
-          <a class="btn btn--ghost" href="login.html" data-auth-guest>Connexion</a>
-          <a class="btn btn--primary" href="register.html" data-auth-guest>Rejoindre</a>
-          <span class="nav-user" data-auth-user data-user-name hidden></span>
-          <a class="btn btn--primary" href="pages/pulse.html" data-auth-user hidden>Accéder à PULSE</a>
-          <button class="btn btn--ghost" type="button" data-logout data-auth-user hidden>Déconnexion</button>
-        </div>
-      </nav>
+    <main class="auth__panel" id="contenu">
+      <div class="auth__inner">
 
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu" data-nav-toggle>
-        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
-      </button>
-    </div>
-  </header>
+        <div class="card auth__card">
+          <h1>Connexion</h1>
 
-  <main id="contenu">
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <span class="badge badge--accent"><span class="badge__dot" aria-hidden="true"></span>Le réseau social made in Africa</span>
-          <h1 id="hero-title">L'Afrique <span class="text-gradient">en mouvement.</span></h1>
-          <p class="lead">PENDAY réunit actualités, communautés, vidéos courtes, projets et opportunités dans une seule application, rapide, élégante et pensée pour le mobile.</p>
-          <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="register.html" data-auth-guest>Créer mon compte <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-            <a class="btn btn--secondary btn--lg" href="pages/pulse.html">Découvrir PULSE</a>
-          </div>
-          <ul class="hero__facts" role="list">
-            <li><strong>5 univers</strong><span>une seule plateforme</span></li>
-            <li><strong>Mobile first</strong><span>PC, tablette, smartphone</span></li>
-            <li><strong>Mode sombre</strong><span>sobre et lisible</span></li>
-          </ul>
-        </div>
-
-        <!-- Maquette d'aperçu (contenu fictif de démonstration) -->
-        <div class="hero__visual" aria-label="Aperçu de l'interface PENDAY (démonstration)">
-          <div class="device">
-            <div class="device__bar">
-              <div class="device__tabs" aria-hidden="true">
-                <span class="device__tab device__tab--active">PULSE</span>
-                <span class="device__tab">CERCLE</span>
-                <span class="device__tab">FLASH</span>
-              </div>
-              <svg class="icon text-muted" aria-hidden="true"><use href="#i-bell"></use></svg>
+          <form class="form" novalidate data-auth-form
+                data-endpoint="/api/login" data-success-url="pages/pulse.html">
+            <div class="field">
+              <label class="field__label" for="email">Adresse e-mail</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required
+                     data-validate="email" aria-describedby="email-error">
+              <p class="field__error" id="email-error" hidden></p>
             </div>
 
-            <article class="post">
-              <header class="post__head">
-                <span class="avatar" aria-hidden="true">AD</span>
-                <div class="post__meta">
-                  <strong>Aminata Diallo</strong>
-                  <span>Dakar · il y a 2 min</span>
-                </div>
-              </header>
-              <p class="post__text">Notre atelier de couture solaire ouvre ses portes samedi. Venez rencontrer l'équipe et poser vos questions ! ☀️</p>
-              <div class="post__media" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></div>
-              <div class="post__actions">
-                <button class="action" type="button" data-toggle="hero-like" data-base="248" aria-pressed="false" aria-label="J'aime">
-                  <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span data-count>248</span>
-                </button>
-                <button class="action" type="button" data-demo-toast="Démonstration : les commentaires arrivent en PHASE 4" aria-label="Commenter">
-                  <svg class="icon" aria-hidden="true"><use href="#i-message-circle"></use></svg><span>32</span>
-                </button>
-                <button class="action" type="button" data-demo-toast="Démonstration : le partage arrive en PHASE 4" aria-label="Partager">
-                  <svg class="icon" aria-hidden="true"><use href="#i-share-2"></use></svg>
-                </button>
-                <button class="action push" type="button" data-toggle="hero-save" aria-pressed="false" aria-label="Enregistrer la publication">
-                  <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+            <div class="field">
+              <label class="field__label" for="password">Mot de passe</label>
+              <div class="input-wrap">
+                <input class="input" id="password" name="password" type="password" autocomplete="current-password" required
+                       data-validate="password" aria-describedby="password-error">
+                <button class="icon-btn" type="button" data-toggle-password aria-pressed="false" aria-label="Afficher le mot de passe">
+                  <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
                 </button>
               </div>
-            </article>
-          </div>
+              <p class="field__error" id="password-error" hidden></p>
+            </div>
 
-          <div class="float-chip float-chip--top" aria-hidden="true">
-            <span class="icon-tile"><svg class="icon"><use href="#i-graduation-cap"></use></svg></span>
-            <div><strong>Bourse d'études</strong><span>Nouvelle opportunité</span></div>
-          </div>
-          <div class="float-chip float-chip--bottom float-chip--ok" aria-hidden="true">
-            <span class="icon-tile"><svg class="icon"><use href="#i-users"></use></svg></span>
-            <div><strong>Cercle Entrepreneurs</strong><span>+12 nouveaux membres</span></div>
-          </div>
+            <div class="alert" role="status" data-form-notice hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span data-form-notice-text></span>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Se connecter</button>
+          </form>
         </div>
+
+        <p class="auth__switch">Pas encore de compte ? <a href="register.html">S'inscrire</a></p>
       </div>
-    </section>
+    </main>
+  </div>
 
-    <!-- ===================== LES CINQ UNIVERS ===================== -->
-    <section class="section" id="univers" aria-labelledby="univers-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">Les cinq univers</span>
-          <h2 id="univers-title">Tout ce qui fait avancer, au même endroit.</h2>
-          <p>Chaque univers a son rôle. Ensemble, ils forment une expérience cohérente, de l'actualité du jour jusqu'à la prochaine grande opportunité.</p>
-        </div>
-
-        <div class="universes">
-          <article class="card card--interactive universe reveal" style="--i:0">
-            <div class="universe__name"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg></span><span class="universe__tag">PULSE</span></div>
-            <h3>Le fil d'actualité</h3>
-            <p>Partagez textes, images et vidéos, réagissez et échangez avec votre réseau.</p>
-            <ul class="checklist">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>J'aime, commentaires et partages</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Enregistrement de publications</li>
-            </ul>
-            <a class="universe__link" href="pages/pulse.html">Explorer PULSE <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          </article>
-
-          <article class="card card--interactive universe reveal" style="--i:1">
-            <div class="universe__name"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><span class="universe__tag">CERCLE</span></div>
-            <h3>Les communautés</h3>
-            <p>Rejoignez ou créez des cercles autour de vos passions, métiers et villes.</p>
-            <ul class="checklist">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Pages dédiées et publications</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Recherche de communautés</li>
-            </ul>
-            <a class="universe__link" href="pages/cercle.html">Explorer CERCLE <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          </article>
-
-          <article class="card card--interactive universe reveal" style="--i:2">
-            <div class="universe__name"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg></span><span class="universe__tag">FLASH</span></div>
-            <h3>Les vidéos courtes</h3>
-            <p>Une interface verticale fluide pour découvrir des créateurs en quelques secondes.</p>
-            <ul class="checklist">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Défilement vertical</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Profil du créateur</li>
-            </ul>
-            <a class="universe__link" href="pages/flash.html">Explorer FLASH <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          </article>
-
-          <article class="card card--interactive universe reveal" style="--i:3">
-            <div class="universe__name"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-rocket"></use></svg></span><span class="universe__tag">PROJETS</span></div>
-            <h3>Les initiatives</h3>
-            <p>Présentez vos idées, trouvez des partenaires et collaborez pour les concrétiser.</p>
-            <ul class="checklist">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Catégories et pages détaillées</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Recherche de partenaires</li>
-            </ul>
-            <a class="universe__link" href="pages/projets.html">Explorer PROJETS <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          </article>
-
-          <article class="card card--interactive universe reveal" style="--i:4">
-            <div class="universe__name"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span><span class="universe__tag">OPPORTUNITÉS</span></div>
-            <h3>Les opportunités</h3>
-            <p>Emplois, stages, bourses, concours, formations et appels à projets, avec recherche et filtres.</p>
-            <ul class="checklist">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Six types d'opportunités</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Filtres pour trouver vite</li>
-            </ul>
-            <a class="universe__link" href="pages/opportunites.html">Explorer OPPORTUNITÉS <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== POURQUOI PENDAY ===================== -->
-    <section class="section" id="pourquoi" aria-labelledby="pourquoi-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">Pourquoi PENDAY</span>
-          <h2 id="pourquoi-title">Une expérience originale, pas une copie.</h2>
-          <p>PENDAY ne cherche pas à ressembler aux réseaux existants : il répond aux usages et aux ambitions des utilisateurs africains, puis du monde entier.</p>
-        </div>
-
-        <div class="features">
-          <article class="card feature reveal" style="--i:0">
-            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg></span>
-            <h3>Pensé pour le mobile</h3>
-            <p>Navigation au pouce, boutons faciles à toucher et aucun débordement sur petit écran.</p>
-          </article>
-          <article class="card feature reveal" style="--i:1">
-            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg></span>
-            <h3>Rapide et léger</h3>
-            <p>Du HTML, du CSS et du JavaScript natifs : pas de framework, un chargement rapide.</p>
-          </article>
-          <article class="card feature reveal" style="--i:2">
-            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-trending-up"></use></svg></span>
-            <h3>Utile au quotidien</h3>
-            <p>Des projets et des opportunités concrètes, pas seulement du divertissement.</p>
-          </article>
-          <article class="card feature reveal" style="--i:3">
-            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
-            <h3>Africain d'abord, mondial ensuite</h3>
-            <p>Une identité forte, ouverte sur un public international.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== PARCOURS ===================== -->
-    <section class="section" id="parcours" aria-labelledby="parcours-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="eyebrow">Comment ça marche</span>
-          <h2 id="parcours-title">Trois étapes pour se mettre en mouvement.</h2>
-        </div>
-
-        <ol class="steps">
-          <li class="card step reveal" style="--i:0">
-            <h3>Créez votre profil</h3>
-            <p>Présentez-vous, ajoutez vos centres d'intérêt et vos compétences.</p>
-          </li>
-          <li class="card step reveal" style="--i:1">
-            <h3>Rejoignez vos cercles</h3>
-            <p>Suivez des créateurs, intégrez des communautés et nourrissez votre fil PULSE.</p>
-          </li>
-          <li class="card step reveal" style="--i:2">
-            <h3>Avancez avec les autres</h3>
-            <p>Lancez un projet, trouvez des partenaires et saisissez de vraies opportunités.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===================== APPEL À L'ACTION ===================== -->
-    <section class="section" aria-labelledby="cta-title" style="padding-top:0" data-auth-guest>
-      <div class="container">
-        <div class="cta-band reveal">
-          <h2 id="cta-title">Prêt à rejoindre le mouvement ?</h2>
-          <p>Créez votre compte gratuitement et découvrez les cinq univers de PENDAY.</p>
-          <a class="btn btn--primary btn--lg" href="register.html">Rejoindre PENDAY <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== PIED DE PAGE ===================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        <div class="site-footer__brand">
-          <a class="logo" href="index.html" aria-label="PENDAY — accueil">
-            <img class="logo__mark" src="assets/icons/logo.svg" alt="" width="36" height="36">
-            <span>PENDAY</span>
-          </a>
-          <p>L'Afrique en mouvement.</p>
-        </div>
-        <nav aria-label="Univers">
-          <h4>Univers</h4>
-          <ul>
-            <li><a href="pages/pulse.html">PULSE</a></li>
-            <li><a href="pages/cercle.html">CERCLE</a></li>
-            <li><a href="pages/flash.html">FLASH</a></li>
-            <li><a href="pages/projets.html">PROJETS</a></li>
-            <li><a href="pages/opportunites.html">OPPORTUNITÉS</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Compte" data-auth-guest>
-          <h4>Compte</h4>
-          <ul>
-            <li><a href="login.html">Connexion</a></li>
-            <li><a href="register.html">Inscription</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="site-footer__legal">
-        <span>© <span data-year>2026</span> PENDAY. Tous droits réservés.</span>
-        <span>Prototype front-end : les contenus affichés sont fictifs.</span>
-      </div>
-    </div>
-  </footer>
   <script src="js/main.js" defer></script>
-  <script src="js/navigation.js" defer></script>
   <script src="js/interactions.js" defer></script>
+  <script src="js/auth-redirect.js" defer></script>
 </body>
 </html>
